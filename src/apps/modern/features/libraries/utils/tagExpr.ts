@@ -120,7 +120,9 @@ export function allowedTagsForSlot(
         items;
 
     pool.forEach((item) => {
-        item.tags.forEach((tag) => tags.add(tag));
+        item.tags.forEach((tag) => {
+            tags.add(tag);
+        });
     });
 
     return Array.from(tags).sort((a, b) => a.localeCompare(b, 'zh'));
@@ -130,6 +132,27 @@ export function collectHashTagItems(items?: { Tags?: string[] | null }[] | null)
     return (items || []).map((item) => ({
         tags: hashTags(item.Tags)
     }));
+}
+
+function normalizeTagQuery(value: string): string {
+    return value.trim().replace(/^#/, '').toLowerCase();
+}
+
+export function filterTagsByQuery(tags: string[], query: string, selected = ''): string[] {
+    const trimmed = query.trim();
+    if (!trimmed || trimmed === selected) {
+        return tags;
+    }
+
+    const needle = normalizeTagQuery(trimmed);
+    if (!needle) {
+        return tags;
+    }
+
+    return tags.filter((tag) => {
+        const haystack = normalizeTagQuery(tag);
+        return haystack.includes(needle) || tag.toLowerCase().includes(trimmed.toLowerCase());
+    });
 }
 
 export function sanitizeSlots(
