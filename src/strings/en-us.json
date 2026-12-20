@@ -1945,5 +1945,8 @@
     "LabelPlayerSizes": "Player sizes",
     "LabelPlaybackQuality": "Frame dropped / corrupted",
     "AudioLanguages": "Audio languages",
-    "SubtitleLanguages": "Subtitle languages"
+    "SubtitleLanguages": "Subtitle languages",
+    "LabelTagExprSlot": "Tag",
+    "LabelTagExprOperator": "Operator",
+    "LabelTagExprClear": "Clear"
 }

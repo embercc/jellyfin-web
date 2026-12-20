@@ -65,4 +65,5 @@ export interface LibraryViewSettings {
     ShowYear?: boolean;
     Filters?: Filters;
     Alphabet?: string | null;
+    TagExpr?: string;
 }

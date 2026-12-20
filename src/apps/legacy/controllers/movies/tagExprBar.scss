@@ -1,0 +1,30 @@
+.tagExprBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    max-width: 100%;
+}
+
+.tagExprBar .tagExprSlot,
+.tagExprBar .tagExprOp {
+    min-height: 2.75em;
+    max-width: 11em;
+}
+
+.tagExprBar .tagExprOp {
+    min-width: 3.35em;
+    max-width: 3.5em;
+}
+
+@media (max-width: 50em) {
+    .tagExprBar {
+        width: 100%;
+    }
+
+    .tagExprBar .tagExprSlot {
+        flex: 1 1 8.5em;
+        max-width: none;
+    }
+}

@@ -34,7 +34,7 @@ const filterSettingsPostfix = '-filter';
 const allowedFilterSettings = [
     'Filters', 'HasSubtitles', 'HasTrailer', 'HasSpecialFeature',
     'HasThemeSong', 'HasThemeVideo', 'Genres', 'OfficialRatings',
-    'Tags', 'VideoTypes', 'IsSD', 'IsHD', 'Is4K', 'Is3D',
+    'Tags', 'TagExpr', 'VideoTypes', 'IsSD', 'IsHD', 'Is4K', 'Is3D',
     'IsFavorite', 'IsMissing', 'IsUnaired', 'ParentIndexNumber',
     'SeriesStatus', 'Years'
 ];

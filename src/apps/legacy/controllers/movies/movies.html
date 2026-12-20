@@ -3,6 +3,24 @@
     <div class="pageTabContent" id="moviesTab" data-index="0">
         <div class="flex align-items-center justify-content-center flex-wrap-wrap padded-top padded-left padded-right padded-bottom focuscontainer-x">
             <div class="paging"></div>
+            <div class="tagExprBar">
+                <select is="emby-select" class="tagExprSlot" data-slot="0" aria-label="${LabelTagExprSlot}"></select>
+                <select is="emby-select" class="tagExprOp" data-op="0" aria-label="${LabelTagExprOperator}">
+                    <option value="&&">&&</option>
+                    <option value="||">||</option>
+                </select>
+                <select is="emby-select" class="tagExprSlot" data-slot="1" aria-label="${LabelTagExprSlot}"></select>
+                <select is="emby-select" class="tagExprOp" data-op="1" aria-label="${LabelTagExprOperator}">
+                    <option value="&&">&&</option>
+                    <option value="||">||</option>
+                </select>
+                <select is="emby-select" class="tagExprSlot" data-slot="2" aria-label="${LabelTagExprSlot}"></select>
+                <select is="emby-select" class="tagExprOp" data-op="2" aria-label="${LabelTagExprOperator}">
+                    <option value="&&">&&</option>
+                    <option value="||">||</option>
+                </select>
+                <select is="emby-select" class="tagExprSlot" data-slot="3" aria-label="${LabelTagExprSlot}"></select>
+            </div>
             <button is="paper-icon-button-light" class="btnPlayAll autoSize hide" title="${HeaderPlayAll}"><span class="material-icons play_arrow" aria-hidden="true"></span></button>
             <button is="paper-icon-button-light" class="btnShuffle autoSize hide" title="${Shuffle}"><span class="material-icons shuffle" aria-hidden="true"></span></button>
             <button is="paper-icon-button-light" class="btnSelectView autoSize" title="${ButtonSelectView}"><span class="material-icons view_comfy" aria-hidden="true"></span></button>

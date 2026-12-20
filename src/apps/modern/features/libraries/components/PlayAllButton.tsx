@@ -56,6 +56,7 @@ const PlayAllButton: FC<PlayAllButtonProps> = ({
                 queryOptions: {
                     ParentId: item?.Id ?? undefined,
                     ...getFiltersQuery(viewType, libraryViewSettings),
+                    TagExpr: libraryViewSettings.TagExpr,
                     SortBy: libraryViewSettings.SortBy,
                     SortOrder: [libraryViewSettings.SortOrder]
                 }

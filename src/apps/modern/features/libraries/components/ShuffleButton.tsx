@@ -48,6 +48,7 @@ const ShuffleButton: FC<ShuffleButtonProps> = ({
                 queryOptions: {
                     ParentId: item?.Id ?? undefined,
                     ...getFiltersQuery(viewType, libraryViewSettings),
+                    TagExpr: libraryViewSettings.TagExpr,
                     SortBy: [ItemSortBy.Random]
                 }
             }).catch(err => {

@@ -25,6 +25,7 @@ import PlayAllButton from './PlayAllButton';
 import QueueButton from './QueueButton';
 import ShuffleButton from './ShuffleButton';
 import SortButton from './SortButton';
+import TagExprBar from './TagExprBar';
 import ViewSettingsButton from './ViewSettingsButton';
 
 import { useLibrary } from '../hooks/useLibrary';
@@ -65,7 +66,8 @@ const LibraryToolbar: FC = () => {
     const totalRecordCount = itemsResult?.data?.TotalRecordCount ?? 0;
     const items = itemsResult?.data?.Items ?? [];
     const hasFilterOptions = Object.values(viewSettings?.Filters ?? {}).some(f => !!f);
-    const hasFilters = !!viewSettings?.Alphabet || hasFilterOptions;
+    const hasFunnelFilters = !!viewSettings?.Alphabet || hasFilterOptions;
+    const hasFilters = hasFunnelFilters || !!viewSettings?.TagExpr;
     const { user } = useApi();
     const canCreateCollections = user?.Policy?.IsAdministrator || user?.Policy?.EnableCollectionManagement;
 
@@ -125,7 +127,7 @@ const LibraryToolbar: FC = () => {
                     >
                         <Chip label={itemCountDisplay} />
 
-                        {hasFilters && (
+                        {hasFunnelFilters && (
                             <Button
                                 variant='text'
                                 color='primary'
@@ -152,6 +154,16 @@ const LibraryToolbar: FC = () => {
                             </Button>
                         )}
                     </Box>
+
+                    {viewType === LibraryTab.Movies && (
+                        <TagExprBar
+                            parentId={parentId}
+                            itemType={itemType ?? []}
+                            viewType={viewType}
+                            libraryViewSettings={libraryViewSettings}
+                            setLibraryViewSettings={setLibraryViewSettings}
+                        />
+                    )}
 
                     <Stack
                         direction='row'

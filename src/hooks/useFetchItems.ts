@@ -186,6 +186,14 @@ export const useGetQueryFilters = (
     });
 };
 
+const getTagExprRequestOptions = (
+    libraryViewSettings: LibraryViewSettings,
+    options?: AxiosRequestConfig
+): AxiosRequestConfig => ({
+    signal: options?.signal,
+    params: libraryViewSettings.TagExpr ? { tagExpr: libraryViewSettings.TagExpr } : undefined
+});
+
 const fetchGetItemsViewByType = async (
     currentApi: JellyfinApiContext,
     viewType: LibraryTab | undefined,
@@ -310,9 +318,7 @@ const fetchGetItemsViewByType = async (
                         includeItemTypes: itemType,
                         startIndex: libraryViewSettings.StartIndex
                     },
-                    {
-                        signal: options?.signal
-                    }
+                    getTagExprRequestOptions(libraryViewSettings, options)
                 );
                 break;
             }
@@ -345,9 +351,7 @@ const fetchGetItemsViewByType = async (
                         includeItemTypes: itemType,
                         startIndex: libraryViewSettings.StartIndex
                     },
-                    {
-                        signal: options?.signal
-                    }
+                    getTagExprRequestOptions(libraryViewSettings, options)
                 );
                 break;
             }

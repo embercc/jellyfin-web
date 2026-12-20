@@ -8,8 +8,11 @@ import globalize from 'lib/globalize';
 import Events from 'utils/events';
 import { playbackManager } from 'components/playback/playbackmanager';
 import { getFilterStatus, setFilterStatus } from 'components/filterdialog/filterIndicator';
+import { bindTagExprBar, collectHashTagItems } from './tagExprBar';
 
 import 'elements/emby-itemscontainer/emby-itemscontainer';
+import 'elements/emby-select/emby-select';
+import './tagExprBar.scss';
 
 export default function (view, params, tabContent, options) {
     const onViewStyleChange = () => {
@@ -217,6 +220,11 @@ export default function (view, params, tabContent, options) {
                 this.showFilterMenu();
             });
         }
+
+        if (tagExprBar) {
+            tagExprBar.syncFromQuery(query.TagExpr);
+            refreshTagExprItems();
+        }
         const btnSort = tabElement.querySelector('.btnSort');
 
         if (btnSort) {
@@ -306,6 +314,62 @@ export default function (view, params, tabContent, options) {
 
     query = userSettings.loadQuerySettings(savedQueryKey, query);
 
+    const tagExprBar = options.mode === 'movies' ? bindTagExprBar(tabContent, {
+        onChange: (tagExpr) => {
+            if (tagExpr) {
+                query.TagExpr = tagExpr;
+            } else {
+                delete query.TagExpr;
+            }
+
+            query.StartIndex = 0;
+            userSettings.saveQuerySettings(savedQueryKey, query);
+            itemsContainer.refreshItems();
+        }
+    }) : null;
+
+    function refreshTagExprItems() {
+        if (!tagExprBar) {
+            return Promise.resolve();
+        }
+
+        const tagQuery = {
+            IncludeItemTypes: 'Movie',
+            Recursive: true,
+            Fields: 'Tags',
+            ParentId: params.topParentId,
+            EnableImages: false,
+            EnableTotalRecordCount: false,
+            StartIndex: 0
+        };
+
+        [
+            'Filters', 'Genres', 'OfficialRatings', 'Tags', 'VideoTypes',
+            'IsSD', 'IsHD', 'Is4K', 'Is3D', 'IsFavorite', 'IsMissing',
+            'Years', 'HasSubtitles', 'HasTrailer', 'HasSpecialFeature',
+            'HasThemeSong', 'HasThemeVideo', 'ParentId'
+        ].forEach((field) => {
+            if (query[field] !== undefined && query[field] !== null && query[field] !== '') {
+                tagQuery[field] = query[field];
+            }
+        });
+
+        if (options.mode === 'favorites') {
+            tagQuery.IsFavorite = true;
+        }
+
+        return ApiClient.getItems(ApiClient.getCurrentUserId(), tagQuery).then((result) => {
+            tagExprBar.refreshAllowedTags(collectHashTagItems(result.Items));
+            tagExprBar.syncFromQuery(query.TagExpr);
+            const nextExpr = tagExprBar.getExpression();
+            if (nextExpr) {
+                query.TagExpr = nextExpr;
+            } else {
+                delete query.TagExpr;
+            }
+        });
+    }
+
     this.showFilterMenu = function () {
         import('components/filterdialog/filterdialog').then(({ default: FilterDialog }) => {
             const filterDialog = new FilterDialog({
@@ -317,6 +381,7 @@ export default function (view, params, tabContent, options) {
             Events.on(filterDialog, 'filterchange', () => {
                 query.StartIndex = 0;
                 userSettings.saveQuerySettings(savedQueryKey, query);
+                refreshTagExprItems();
                 itemsContainer.refreshItems();
             });
             filterDialog.show();
